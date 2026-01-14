@@ -1,0 +1,22 @@
+{
+  "name": "invoice-electron",
+  "version": "1.0.0",
+  "description": "FNF Invoice Desktop Application",
+  "author": "Sabbir Khan",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "files": [
+      "**/*",
+      "!**/LICENSE.electron.txt",
+      "!**/LICENSES.chromium.html"
+    ]
+  }
+}

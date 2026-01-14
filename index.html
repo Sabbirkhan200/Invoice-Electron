@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice Builder - FNF</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <img src="assets/logo.jpg" alt="Logo" id="logo">
+      <h2>FINE FURNITURE (FNF) – SERVICE INVOICE</h2>
+      <a class="Address">🏢 Address: 2nd Floor, Plot 355, Block DHA, Mirpur 12,<br> Pallabi, Kalshi Road,
+        Dhaka-1216
+        📞 Contact: 01600-369220 / 01600-369222
+        💬 WhatsApp: 01600-369222
+      </a>
+    </header>
+
+
+
+    <section id="invoice">
+      <div class="top-row">
+        <div class="left">
+          <strong>Customer Details</strong><br><br>
+          <div class="detail-row">
+            <label>Name:</label>
+            <input type="text" class="customer-name">
+          </div>
+          <div class="detail-row">
+            <label>Address:</label>
+            <textarea class="customer-address"></textarea>
+          </div>
+          <div class="detail-row">
+            <label>Phone:</label>
+            <input type="text" class="customer-phone">
+          </div>
+        </div>
+        <div class="right">
+          <strong>Invoice Details</strong><br><br>
+          <div class="detail-row">
+            <label>Account No :</label>
+            <input type="text" class="account-no">
+          </div>
+          <div class="detail-row">
+            <label>Issue Date :</label>
+            <input type="text" class="issue-date">
+          </div>
+          <div class="detail-row">
+            <label>Due Date :</label>
+            <input type="text" class="due-date">
+          </div>
+        </div>
+      </div>
+
+      <table id="itemsTable">
+        <thead>
+          <tr>
+            <th>Sl no</th>
+            <th>Items Description</th>
+            <th>QTY</th>
+            <th>Unit Price</th>
+            <th>Total</th>
+
+          </tr>
+        </thead>
+        <tbody id="itemsBody">
+          <tr>
+            <td class="sl">1</td>
+            <td>
+              <select class="item-desc">
+                <option value=""></option>
+
+                <option value="hydraulic-gas-lift">Hydraulic / Gas Lift</option>
+
+                <option value="chair-mechanism-single">Chair Mechanism (Single)</option>
+                <option value="chair-mechanism-double">Chair Mechanism (Double)</option>
+
+                <option value="chair-handle-lever">Chair Handle / Lever</option>
+
+                <option value="chair-base-metal">Chair Base (Metal)</option>
+                <option value="chair-base-nylon">Chair Base (Nylon)</option>
+
+                <option value="chair-wheel-plastic">Chair Wheel / Caster (Plastic)</option>
+                <option value="chair-wheel-pu">Chair Wheel / Caster (PU)</option>
+
+                <option value="arm-rest-fixed">Arm Rest (Fixed)</option>
+                <option value="arm-rest-adjustable">Arm Rest (Adjustable)</option>
+
+                <option value="back-rest-frame">Back Rest Frame</option>
+                <option value="seat-plate">Seat Plate</option>
+
+                <option value="net-back-mesh-back">Net Back / Mesh Back</option>
+
+                <option value="foam-back">Foam (Back Foam)</option>
+                <option value="foam-seat">Foam (Seat Foam)</option>
+
+                <option value="chair-cover-fabric-rexine">Chair Cover / Fabric / Rexine</option>
+
+                <option value="screw-set-bolt-nut">Screw Set / Bolt Nut</option>
+                <option value="washer">Washer</option>
+                <option value="spring">Spring</option>
+
+                <option value="chair-pipe-cylinder-cover">Chair Pipe / Cylinder Cover</option>
+
+                <option value="sofa-foam-soft">Sofa Foam (Soft)</option>
+                <option value="sofa-foam-hard">Sofa Foam (Hard)</option>
+
+                <option value="sofa-webbing-belt">Sofa Webbing / Belt</option>
+                <option value="sofa-fabric">Sofa Fabric</option>
+
+                <option value="rexine-leather">Rexine / Leather</option>
+
+                <option value="sofa-leg">Sofa Leg (Wood / Plastic / Metal)</option>
+                <option value="sofa-frame-wooden">Sofa Frame (Wooden)</option>
+
+                <option value="wood-polish">Wood Polish</option>
+                <option value="melamine-polish">Melamine Polish</option>
+
+
+              </select>
+            </td>
+            <td><input class="item-qty" type="number"></td>
+            <td><input class="item-price" type="number"></td>
+            <td class="item-total">0.00</td>
+          </tr>
+          <tr>
+            <td class="sl">2</td>
+            <td>
+              <select class="item-desc">
+                <option value=""></option>
+                <option value="service-charge">Service Charge</option>
+                <option value="others">Others</option>
+              </select>
+            </td>
+            <td><input class="item-qty" type="number" value=""></td>
+            <td><input class="item-price" type="number" value=""></td>
+            <td class="item-total">0.00</td>
+          </tr>
+        </tbody>
+
+
+      </table>
+
+
+      <div class="summary">
+        <div class="summary-table">
+          <div class="summary-row total-row">
+            <div class="summary-label">Total:</div>
+            <div class="summary-value"><span id="total">0.00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="advance-section">
+        <div class="advance-row">
+          <label>Advance:</label>
+          <input type="number" min="0" class="advance" placeholder="0.00">
+        </div>
+        <div class="advance-row">
+          <label>Due:</label>
+          <span id="due">0.00</span>
+        </div>
+      </div>
+
+      <p class="note">Note: <textarea class="noteArea"></textarea></p>
+
+      <div class="signs">
+        <div>Signature<br><input class="signs2"></input></div>
+        <div>Customer Signature<br><span></span></div>
+      </div>
+
+      <footer>Thank you for choosing Fine Furniture (FNF)!</footer>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="addRow">Add Row</button>
+      <button type="button" id="removeRow">Remove Row</button>
+
+      <button type="button" id="printBtn">Print</button>
+      <button type="button" id="savePdfBtn">Save PDF</button>
+
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>
